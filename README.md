@@ -2,6 +2,38 @@
 
 Self-contained Claude plugin that runs a full-market deep-analysis pipeline end to end. Every skill in this bundle is copied unmodified from [anthropics/financial-services](https://github.com/anthropics/financial-services) — this plugin only orchestrates them.
 
+## Install
+
+This repo is both the plugin and its own [marketplace](https://code.claude.com/docs/en/plugin-marketplaces), so installation is two commands inside Claude Code:
+
+```shell
+/plugin marketplace add Bruce762/market-deep-analyst
+/plugin install market-deep-analyst@market-deep-analyst
+```
+
+The first line registers the catalog (`.claude-plugin/marketplace.json`); the second installs the plugin. Pick a scope when prompted — **user** (all your projects) or **project** (commit to this repo's `.claude/settings.json` for collaborators). Then activate it:
+
+```shell
+/reload-plugins
+```
+
+Verify with `/plugin` → **Installed**, or just run `/market-analysis`.
+
+**Requirements** — Claude Code with the `/plugin` command. If `/plugin` isn't recognized, update first:
+
+```shell
+npm install -g @anthropic-ai/claude-code@latest   # or: brew upgrade claude-code
+```
+
+**Local / development install** — skip the marketplace and load the checkout directly:
+
+```shell
+git clone https://github.com/Bruce762/market-deep-analyst.git
+claude --plugin-dir ./market-deep-analyst
+```
+
+**Data connectors** — the bundle ships an `.mcp.json` with MCP connectors (factset, lseg, daloopa, etc.). These require your own entitlements and must be authorized separately via `/mcp` in an interactive session. Without them the plugin falls back to free official sources (see [Data sources](#data-sources)) — it still runs, no auth required.
+
 ## What it does
 
 Given a market, sector, theme, or ticker list:
