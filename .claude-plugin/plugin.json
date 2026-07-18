@@ -1,0 +1,8 @@
+{
+  "name": "market-deep-analyst",
+  "version": "0.1.0",
+  "description": "Full-market deep analysis pipeline: macro backdrop, sector structure, per-name valuation models, cross-company linkage map, catalyst calendar, and rolling earnings updates. Self-contained bundle of financial-services skills orchestrated end to end.",
+  "author": {
+    "name": "bruce"
+  }
+}
